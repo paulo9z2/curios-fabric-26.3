@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 to [Semantic Versioning](http://semver.org/spec/v2.0.0.html). Prior to version 5.2.0, this projected
 used [Forge Recommended Versioning](https://mcforge.readthedocs.io/en/latest/conventions/versioning/).
 
+## [17.0.2+26.3-fabric.1] - 2026.12.27
+
+Unofficial Fabric port of Curios 17.0.2+26.3 (see PORTING.md).
+
+### Changed
+- Updated to Minecraft 26.3, Fabric Loader 0.20.1, Fabric API 0.170.0+26.3, JEI 31.10.0.63
+- 26.3 APIs: Enderman and mob packages, SDL input (InputConstants keys, no GLFW), loot
+  `ContextFloatProvider`/`Validatable`, `Prediction` for drops and inventory insertions,
+  `LootContext.getOptional`, 9-argument `submitModel` with `trimmedArmorGlint`,
+  `ResourceReloaderKeys.AFTER_VANILLA`
+- `pt_br` localization from 17.0.1 and new `ca_es` localization from 17.0.0
+- Test mod and in-game test harness updated to 26.3 (Fabric advancement provider, SDL input)
+
+### Added
+- JUnit tests of the slot filter logic (`gradlew test`)
+- Fabric game tests (`src/gametest`): slot data, entity slots from a data pack, slot modifier
+  persistence after a reload, reload slot data, sync stack copy (`gradlew runGameTest`); client
+  game test with mixin audit (`gradlew runClientGameTest`)
+
 ## [16.0.0+26.2-fabric.2] - 2026.12.14
 
 ### Fixed

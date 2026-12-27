@@ -25,3 +25,6 @@ runs
 .cache
 */src/generated/resources/data/curiostest/
 src/generated/test/
+
+# local distribution folder (jars are not committed)
+dist

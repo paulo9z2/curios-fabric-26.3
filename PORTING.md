@@ -1,7 +1,7 @@
 # Fabric port notes
 
 This document lists what the Fabric port changes compared with the original Curios API
-(NeoForge, branch `26.2`, commit `8c2110ce`, version 16.0.0+26.2), and every known limitation.
+(NeoForge, branch `26.3`, commit `10398239`, version 17.0.2+26.3), and every known limitation.
 Modified source files carry a "Modified for the Fabric port" notice in their header; files written
 for the port carry their own copyright line. All of it is under the original license (LGPL-3.0 or
 later).
@@ -131,6 +131,45 @@ Night Config (TOML) is bundled in the jar (jar-in-jar).
 * **Test mod**: the example amulet renderer is a separate class (`AmuletRenderer`), because a
   dedicated server cannot load client model classes from the item class. This only concerns the
   test mod, which is not part of the release jar.
+
+## Update to Minecraft 26.3 (version 17.0.2+26.3-fabric.1)
+
+The 26.2 Fabric port by uParis is the base. The update to 26.3 changed these vanilla/Fabric APIs:
+
+| 26.2 | 26.3 |
+| --- | --- |
+| `net.minecraft.world.entity.monster.EnderMan` | `...monster.Enderman` (same in Zombie etc.: mobs moved to subpackages) |
+| `org.lwjgl.glfw.GLFW`, `InputConstants.isKeyDown(Window, int)` | SDL input: `InputConstants.KEY_*`, `InputConstants.isKeyDown(int)`, `org.lwjgl.sdl.SDLVideo` |
+| `NumberProvider`, `NumberProviders` in loot functions | `ContextFloatProvider`, `ContextFloatProviders` (holders), `Modifier` implements `LootContextUser`, `validate(ValidationContext)` |
+| `LootItemConditionalFunction(List<LootItemCondition>)` / `getConditions()` | `Optional<Holder<LootItemCondition>>` / `getCondition()` |
+| `LootContext.getParameter/getOptionalParameter` | `LootContext.getOptional` (nullable result) |
+| `EntityPredicate.ADVANCEMENT_CODEC` | `LootItemCondition.CODEC` for advancement criteria |
+| `LivingEntity.drop(stack, boolean)`, `placeItemBackInInventory(stack)`, `/curios` drops | new `Prediction` argument (`SERVER_ONLY`/`PREDICTED`) |
+| `RenderTypes.armorEntityGlint()`, `submitModel(..., 10 args)` | `RenderTypes.trimmedArmorGlint()`, 9-argument `submitModel`, `PoseStack.mulPose(Matrix4fc)` |
+| `GuiGraphicsExtractor.tooltip(..., 6 args)` | 7th argument (`true`) |
+| `ResourceReloaderKeys.Server.RECIPES/FUNCTIONS/ADVANCEMENTS` | `ResourceReloaderKeys.AFTER_VANILLA` |
+| `AdvancementProvider` as a data provider, `AdvancementSubProvider#generate(registries, saver)` | registry bootstrap; the test mod data generator now uses `FabricAdvancementProvider` |
+| `KeyboardHandler.keyPress`, `MouseHandler.onMove(window, x, y)` | key events take SDL keycodes, `onMove` takes two extra delta arguments, `Window#onFocus(boolean)` |
+
+Kept from the 26.2 port, on purpose:
+
+* **Deprecated API classes and methods stay.** Upstream 17.0.0 removed the APIs deprecated in 16.0.0
+  (`CuriosApi.MODID`, `CuriosApi.getSlot`, `CuriosApi.addSlotModifier`, `CuriosRendererRegistry`,
+  `ICurioRenderer#rotateIfSneaking`, the old `CurioChangeEvent` constructors, ...). They still
+  exist here as a compatible superset, so mods written for 16.x and for 17.x both compile. This is
+  a difference from the official 17.0.2 API surface.
+* **NeoForge `ResourceHandler<ItemResource>` is not ported.** Upstream 17.0.0 replaced
+  `IItemHandlerModifiable` by NeoForge's transfer API. On Fabric the handlers keep the existing
+  `IItemHandlerModifiable`/`IDynamicStackHandler` contract and the Fabric Transfer API wrappers
+  (`CuriosResourceHandler`, `Storage<ItemVariant>`).
+* **Fortune/Looting.** Upstream moved the hooks to NeoForge events; on Fabric the mixins
+  (`MixinApplyBonusCount`, `MixinEnchantedCountIncreaseFunction`) stay, as NeoForge has no such
+  event on Fabric.
+* **Config types** stay common/server files on Night Config (the official switched to LOCAL/SYNCED).
+
+Behavior fixes of 17.0.0 to 17.0.2 already in the base and kept: sync stack copy (#643), slot
+modifiers surviving a reload, `/reload` slot data (#659), drop crashes (#663), crafting grid
+items on menu close (#665), `pt_br` update and `ca_es` localization.
 
 ## Known issues
 

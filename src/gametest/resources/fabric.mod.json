@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "curios-gametest",
+  "version": "1.0.0",
+  "name": "Curios API Game Tests",
+  "environment": "*",
+  "license": "LGPL-3.0-or-later",
+  "entrypoints": {
+    "fabric-gametest": [
+      "top.theillusivec4.curios.gametest.CuriosGameTests"
+    ],
+    "fabric-client-gametest": [
+      "top.theillusivec4.curios.gametest.CuriosClientGameTest"
+    ]
+  },
+  "depends": {
+    "curios": "*",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}

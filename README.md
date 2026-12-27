@@ -1,11 +1,12 @@
-# Curios API, Fabric port for Minecraft 26.2
+# Curios API, Fabric port for Minecraft 26.3
 
 > **Unofficial community port.** This repository is a native Fabric port of
 > [Curios API](https://github.com/TheIllusiveC4/Curios) by C4 (TheIllusiveC4) and its contributors.
 > It is not affiliated with or endorsed by the original author. Please report problems of this port
 > here, not on the original issue tracker.
 
-The port starts from the official Curios repository (branch `26.2`, version 16.0.0+26.2), imported
+The port starts from the official Curios repository (branch `26.2`, version 16.0.0+26.2, via the
+official Fabric port by uParis), updated to Minecraft 26.3 and the official 17.0.2 behavior, imported
 as a single snapshot commit; the original history and its authors stay in the
 [official repository](https://github.com/TheIllusiveC4/Curios). It runs natively on Fabric Loader and Fabric API: no Trinkets, no Accessories,
 no NeoForge compatibility layer. The mod id (`curios`), the Java packages, the public API, the slot
@@ -18,7 +19,8 @@ What changed for Fabric, and every known limitation, is listed in [PORTING.md](P
 
 | Minecraft | Loader | Status |
 | --- | --- | --- |
-| 26.2 | Fabric | Supported |
+| 26.3 | Fabric | Supported (unofficial port 17.0.2+26.3-fabric.1) |
+| 26.2 | Fabric | Not ported here (see the uParis/Curios 26.2 repository) |
 
 Other Minecraft versions and loaders are not supported by this port. The NeoForge versions, and
 the Forge and Fabric versions of older Minecraft releases, come from the
@@ -43,9 +45,9 @@ Requirements:
 
 | Component    | Version                  |
 |--------------|--------------------------|
-| Minecraft    | 26.2                     |
+| Minecraft    | 26.3                     |
 | Fabric Loader| 0.20.1 or newer          |
-| Fabric API   | 0.161.1+26.2 or newer    |
+| Fabric API   | 0.170.0+26.3 (tested)    |
 | Java         | 25                       |
 
 Put `curios-<version>.jar` and Fabric API in the `mods` folder of the client and of the server.
@@ -84,7 +86,20 @@ cd Curios
 ```
 
 Outputs in `build/libs`: the mod jar, `-sources.jar` and `-api.jar` (API classes and sources).
-Java 25 is required.
+Java 25 is required (the Gradle toolchain also accepts an installed JDK 25).
+
+Tests:
+
+* `./gradlew test` runs the JUnit tests of the pure slot filter logic (slot predicates, drop
+  rules).
+* `./gradlew runGameTest` boots a real dedicated game test server and runs the server game tests
+  of `src/gametest` (slot data, entity slots from a data pack, slot modifier persistence after a
+  reload, reload slot data, sync stack copy). It does not need the EULA.
+* `./gradlew runClientGameTest` runs the client game test (mixin audit, key mapping). It opens a
+  game window and needs `eula = true` in `fabricApi.configureTests`; it was not run in this
+  environment.
+* `tools/ingame-test/run_ingame_test.py` is the older scripted in-game harness of the Fabric port.
+  Its SDL input calls compile for 26.3 but it was not run on 26.3.
 
 Development runs: `runClient` and `runServer` start the mod alone; `runTestClient` and
 `runTestServer` add the test mod of `src/test` (example items and renderers, never part of the
@@ -95,19 +110,20 @@ release jar). Run `./gradlew runTestDatagen` once before them: it writes the tes
 
 No Maven repository is published. Download the mod jar and the `-api.jar` from the
 [releases](https://github.com/uParis/Curios/releases) (or build them), and depend on them locally,
-for example with `./gradlew publishToMavenLocal` or a file dependency (Minecraft 26.2 is not
+for example with `./gradlew publishToMavenLocal` or a file dependency (Minecraft 26.3 is not
 obfuscated, so no remapping is involved):
 
 ```
 dependencies {
-    compileOnly files("libs/curios-16.0.0+26.2-fabric.2-api.jar")
-    runtimeOnly files("libs/curios-16.0.0+26.2-fabric.2.jar")
+    compileOnly files("libs/curios-17.0.2+26.3-fabric.1-api.jar")
+    runtimeOnly files("libs/curios-17.0.2+26.3-fabric.1.jar")
 }
 ```
 
 ### In-game tests
 
-`tools/ingame-test/run_ingame_test.py` runs scripted checks in a real client (singleplayer) and
+The 26.3 port uses Fabric API game tests (see Tests above). The older script of the Fabric port,
+`tools/ingame-test/run_ingame_test.py`, runs scripted checks in a real client (singleplayer) and
 against a real dedicated server, with the release jar, Fabric API and the test mod (which carries
 the checks). An `extra` mode adds the vanilla hooks (Fortune, Looting, block XP, Mending, Piglins,
 Endermen, powder snow), the cosmetic, page and render buttons, JEI and Legendary Tabs. The
@@ -127,9 +143,11 @@ The complete list, the fixes made while porting and the in-game test coverage ar
 
 ## Fabric Port Contributors
 
-* **uParis**: author and maintainer of the Fabric port, that is every commit after the first two
-  (the import of the original sources and the backport of upstream fixes, see
+* **uParis**: author and maintainer of the Fabric port for 26.2, that is every commit after the
+  first two (the import of the original sources and the backport of upstream fixes, see
   [PORTING.md](PORTING.md#base)).
+* **Freebuff**: update of the port to Minecraft 26.3 and 17.0.2 behavior, JUnit and Fabric game
+  tests (commits after `05cbad4`).
 
 ## Original Project Credits
 

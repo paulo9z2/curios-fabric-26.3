@@ -102,6 +102,30 @@ dependencies {
 
     // The test mod compiles against the main source set.
     testImplementation sourceSets.main.output
+
+    // JUnit tests of the pure logic (run with gradlew test).
+    testImplementation "net.fabricmc:fabric-loader-junit:${loader_version}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+// Fabric API game tests (runGameTest = server, runClientGameTest = client with a display).
+// eula stays false until the EULA of the test server is accepted (set eula = true then).
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "curios-gametest"
+        enableGameTests = true
+        enableClientGameTests = true
+    }
+}
+
+// The server game tests need the EULA accepted; keep them out of the default build.
+afterEvaluate {
+    tasks.matching { it.name == "test" || it.name == "check" }.configureEach { t ->
+        def kept = t.dependsOn.findAll { !it.toString().contains("runGameTest") }
+        t.setDependsOn(kept)
+    }
 }
 
 tasks.register('apiJar', Jar) {
@@ -122,6 +146,13 @@ tasks.register('testModJar', Jar) {
 
 test {
     failOnNoDiscoveredTests = false
+    useJUnitPlatform()
+    // Only the JUnit classes: the test source set is also the curiostest dev mod (mixins etc.).
+    include 'top/theillusivec4/curios/SlotFilterTest.class'
+    testLogging {
+        events "passed", "failed", "skipped"
+        exceptionFormat "full"
+    }
 }
 
 def expandProps = [
