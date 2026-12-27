@@ -21,9 +21,12 @@
 package top.theillusivec4.curiostest;
 
 import java.util.List;
+import java.util.function.Consumer;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.minecraft.data.advancements.AdvancementProvider;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.HolderLookup;
 import top.theillusivec4.curiostest.data.CuriosGenerator;
 import top.theillusivec4.curiostest.data.CuriosTestProvider;
 
@@ -33,10 +36,16 @@ public class CuriosTestDataGenerator implements DataGeneratorEntrypoint {
   @Override
   public void onInitializeDataGenerator(FabricDataGenerator generator) {
     FabricDataGenerator.Pack pack = generator.createPack();
-    pack.addProvider((FabricDataGenerator.Pack.RegistryDependentFactory<AdvancementProvider>)
-                         (output, registries) -> new AdvancementProvider(output, registries,
-                                                                         List.of(
-                                                                             new CuriosGenerator())));
+    // 26.3: vanilla AdvancementProvider is no longer a DataProvider; Fabric's advancement
+    // provider replaces it.
+    pack.addProvider((FabricDataGenerator.Pack.RegistryDependentFactory<FabricAdvancementProvider>)
+                         (output, registries) -> new FabricAdvancementProvider(output, registries) {
+                           @Override
+                           public void generateAdvancement(HolderLookup.Provider lookup,
+                                                           Consumer<AdvancementHolder> saver) {
+                             new CuriosGenerator().generate(lookup, saver);
+                           }
+                         });
     pack.addProvider(
         (FabricDataGenerator.Pack.RegistryDependentFactory<CuriosTestProvider>)
             (output, registries) -> new CuriosTestProvider(CuriosTest.MODID, output,

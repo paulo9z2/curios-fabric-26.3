@@ -148,10 +148,8 @@ public class CuriosCommonMod implements ModInitializer, DedicatedServerModInitia
     CuriosSlotResources.SERVER = new CuriosSlotResources(null);
     ResourceLoader loader = ResourceLoader.get(PackType.SERVER_DATA);
     loader.registerReloadListener(CuriosSlotResources.ID, CuriosSlotResources.SERVER);
-    // NeoForge: after the last vanilla listener
-    loader.addListenerOrdering(ResourceReloaderKeys.Server.RECIPES, CuriosSlotResources.ID);
-    loader.addListenerOrdering(ResourceReloaderKeys.Server.FUNCTIONS, CuriosSlotResources.ID);
-    loader.addListenerOrdering(ResourceReloaderKeys.Server.ADVANCEMENTS, CuriosSlotResources.ID);
+    // 26.3: Fabric API replaced the per-listener keys by the AFTER_VANILLA phase.
+    loader.addListenerOrdering(ResourceReloaderKeys.AFTER_VANILLA, CuriosSlotResources.ID);
   }
 
   public static String itemCacheKey(ItemStack stack) {

@@ -257,8 +257,7 @@ public interface ICurioRenderer {
               OverlayTexture.NO_OVERLAY,
               -1,
               null,
-              renderState.outlineColor,
-              null);
+              renderState.outlineColor);
 
       if (stack.hasFoil()) {
         submitNodeCollector
@@ -267,13 +266,12 @@ public interface ICurioRenderer {
                 model,
                 renderState,
                 poseStack,
-                RenderTypes.armorEntityGlint(),
+                RenderTypes.trimmedArmorGlint(),
                 packedLight,
                 OverlayTexture.NO_OVERLAY,
                 -1,
                 null,
-                renderState.outlineColor,
-                null);
+                renderState.outlineColor);
       }
     }
 
@@ -387,8 +385,7 @@ public interface ICurioRenderer {
               OverlayTexture.NO_OVERLAY,
               -1,
               null,
-              avatarRenderState.outlineColor,
-              null);
+              avatarRenderState.outlineColor);
 
       if (stack.hasFoil()) {
         submitNodeCollector
@@ -397,13 +394,12 @@ public interface ICurioRenderer {
                 model,
                 avatarRenderState,
                 poseStack,
-                RenderTypes.armorEntityGlint(),
+                RenderTypes.trimmedArmorGlint(),
                 packedLight,
                 OverlayTexture.NO_OVERLAY,
                 -1,
                 null,
-                avatarRenderState.outlineColor,
-                null);
+                avatarRenderState.outlineColor);
       }
     }
   }
@@ -439,7 +435,7 @@ public interface ICurioRenderer {
       EntityModel<LivingEntityRenderState> entityModel = getModelFromEntity(livingEntity);
 
       if (entityModel instanceof HumanoidModel<?> humanoidModel) {
-        matrixStack.mulPose(Axis.XP.rotation(humanoidModel.body.xRot));
+        matrixStack.mulPose(new org.joml.Matrix4f().rotation(Axis.XP.rotation(humanoidModel.body.xRot)));
       }
     }
   }

@@ -37,7 +37,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -179,7 +179,7 @@ public class CuriosTest implements ModInitializer {
       }
 
       @Override
-      public boolean isEnderMask(SlotContext slotContext, EnderMan enderMan) {
+      public boolean isEnderMask(SlotContext slotContext, Enderman enderMan) {
         return true;
       }
 

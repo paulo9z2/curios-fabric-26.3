@@ -20,22 +20,24 @@
 
 package top.theillusivec4.curiostest.ingame.mixin;
 
-import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.Window;
+import org.lwjgl.sdl.SDLVideo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// In-game test runs only: the game window is created hidden and never shown.
-@Mixin(Minecraft.class)
+// In-game test runs only: the game window stays hidden.
+// 26.3: GLFW was replaced by SDL and Minecraft no longer calls glfwShowWindow, so the window is
+// hidden right after its construction instead of redirecting the show call.
+@Mixin(Window.class)
 public class HiddenWindow {
 
-  @Redirect(method = "<init>", at = @At(value = "INVOKE",
-      target = "Lorg/lwjgl/glfw/GLFW;glfwShowWindow(J)V", remap = false))
-  private void curiostest$keepHidden(long handle) {
+  @Inject(method = "<init>", at = @At("RETURN"))
+  private void curiostest$keepHidden(CallbackInfo ci) {
 
-    if (!(Boolean.getBoolean("curiostest.ingame") && Boolean.getBoolean("curiostest.hidden"))) {
-      GLFW.glfwShowWindow(handle);
+    if (Boolean.getBoolean("curiostest.ingame") && Boolean.getBoolean("curiostest.hidden")) {
+      SDLVideo.SDL_HideWindow(((Window) (Object) this).handle());
     }
   }
 }

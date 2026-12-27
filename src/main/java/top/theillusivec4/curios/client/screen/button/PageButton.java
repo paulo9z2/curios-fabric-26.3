@@ -85,7 +85,7 @@ public class PageButton extends Button implements ICuriosWidget {
               Component.translatable("gui.curios.page", currentPage, totalPages)
                   .getVisualOrderText()));
       guiGraphics.tooltip(Minecraft.getInstance().font, tooltip, x, y,
-                          DefaultTooltipPositioner.INSTANCE, null);
+                          DefaultTooltipPositioner.INSTANCE, null, true);
     }
     guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CURIO_INVENTORY, this.getX(), this.getY(), xText,
                      yText, this.width, this.height, 256, 256);

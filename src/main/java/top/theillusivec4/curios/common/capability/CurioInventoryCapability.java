@@ -43,6 +43,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -375,7 +376,7 @@ public class CurioInventoryCapability implements ICuriosItemHandler {
 
       if (this.livingEntity instanceof Player player) {
         this.curioInventory.invalidStacks.forEach(
-            drop -> player.getInventory().placeItemBackInInventory(drop));
+            drop -> player.getInventory().placeItemBackInInventory(drop, Prediction.SERVER_ONLY));
       } else {
         this.curioInventory.invalidStacks.forEach(
             drop -> {

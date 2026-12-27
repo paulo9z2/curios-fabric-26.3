@@ -22,20 +22,17 @@
 package top.theillusivec4.curios.client.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import com.mojang.datafixers.util.Pair;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.inventory.Slot;
-import org.lwjgl.glfw.GLFW;
 import top.theillusivec4.curios.client.screen.button.CuriosButton;
 import top.theillusivec4.curios.common.network.client.CPacketDestroy;
 import top.theillusivec4.curios.config.CuriosClientConfig;
@@ -75,9 +72,9 @@ public class CuriosScreenEvents {
   }
 
   public static void preMouseClick(final Screen screen, final MouseButtonEvent event) {
-    Window window = Minecraft.getInstance().getWindow();
-    boolean isLeftShiftDown = InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_SHIFT);
-    boolean isRightShiftDown = InputConstants.isKeyDown(window, GLFW.GLFW_KEY_RIGHT_SHIFT);
+    // 26.3: GLFW was replaced by SDL; InputConstants no longer takes a Window.
+    boolean isLeftShiftDown = InputConstants.isKeyDown(InputConstants.KEY_LSHIFT);
+    boolean isRightShiftDown = InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
     boolean isShiftDown = isLeftShiftDown || isRightShiftDown;
 
     if (!(screen instanceof CreativeModeInventoryScreen gui) || !isShiftDown

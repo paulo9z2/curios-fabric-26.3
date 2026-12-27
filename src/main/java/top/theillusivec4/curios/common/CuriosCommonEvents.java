@@ -42,7 +42,7 @@ import net.minecraft.nbt.CompoundTag;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nullable;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import top.theillusivec4.curios.api.event.CuriosEvents;
 import top.theillusivec4.curios.config.CuriosConfigFiles;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -457,7 +457,7 @@ public class CuriosCommonEvents {
 
   // Fabric port: returns true when the player wears an ender mask curio, which stops the stare
   // (NeoForge EnderManAngerEvent canceled).
-  public boolean enderManAnger(final EnderMan enderMan, final Player player) {
+  public boolean enderManAnger(final Enderman enderMan, final Player player) {
     // Check cached value first
     if (enderManMaskCache.size() > 500) {
       enderManMaskCache.clear();

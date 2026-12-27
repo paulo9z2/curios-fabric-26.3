@@ -32,7 +32,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -373,7 +373,7 @@ public interface ICurioItem {
    * @param enderMan    The Enderman entity that the user is looking at
    * @return True if it can mask the user from Enderman, false otherwise
    */
-  default boolean isEnderMask(SlotContext slotContext, EnderMan enderMan, ItemStack stack) {
+  default boolean isEnderMask(SlotContext slotContext, Enderman enderMan, ItemStack stack) {
     return defaultInstance.isEnderMask(slotContext, enderMan);
   }
 

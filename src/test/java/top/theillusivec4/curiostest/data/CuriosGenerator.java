@@ -11,7 +11,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biomes;
@@ -19,10 +18,10 @@ import top.theillusivec4.curios.api.CuriosTriggers;
 import top.theillusivec4.curios.api.SlotPredicate;
 import top.theillusivec4.curiostest.CuriosTest;
 
-public class CuriosGenerator implements AdvancementSubProvider {
+// 26.3: AdvancementSubProvider is now a registry bootstrap; the Fabric advancement provider
+// (see CuriosTestDataGenerator) still calls this generate(registries, saver) method.
+public class CuriosGenerator {
 
-
-  @Override
   public void generate(@Nonnull HolderLookup.Provider registries,
                        @Nonnull Consumer<AdvancementHolder> saver) {
     Advancement.Builder.advancement()

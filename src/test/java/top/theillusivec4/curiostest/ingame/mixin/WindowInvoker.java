@@ -29,5 +29,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface WindowInvoker {
 
   @Invoker("onFocus")
-  void curiostest$onFocus(long window, boolean focused);
+  void curiostest$onFocus(boolean focused);
 }

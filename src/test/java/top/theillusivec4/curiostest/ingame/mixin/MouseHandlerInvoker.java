@@ -33,7 +33,7 @@ public interface MouseHandlerInvoker {
   void curiostest$onButton(long window, MouseButtonInfo button, int action);
 
   @Invoker("onMove")
-  void curiostest$onMove(long window, double x, double y);
+  void curiostest$onMove(long window, double x, double y, double xDelta, double yDelta);
 
   @Invoker("onScroll")
   void curiostest$onScroll(long window, double xOffset, double yOffset);

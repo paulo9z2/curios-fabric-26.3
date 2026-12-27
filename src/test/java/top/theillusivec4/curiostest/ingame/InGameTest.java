@@ -95,7 +95,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -116,7 +116,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLVideo;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.CuriosCapability;
 import top.theillusivec4.curios.api.CuriosSlotTypes;
@@ -157,9 +157,9 @@ public class InGameTest implements ClientModInitializer {
   private static final boolean EXTRA_MODE = MODE.equals("extra");
   private static final boolean CLICKS_MODE = MODE.startsWith("clicks");
   private static final boolean DEDICATED = SERVER_MODE || MODE.equals("clicks-server");
-  private static final int LEFT = GLFW.GLFW_MOUSE_BUTTON_LEFT;
-  private static final int RIGHT = GLFW.GLFW_MOUSE_BUTTON_RIGHT;
-  private static final int SHIFT = GLFW.GLFW_MOD_SHIFT;
+  private static final int LEFT = InputConstants.MOUSE_BUTTON_LEFT;
+  private static final int RIGHT = InputConstants.MOUSE_BUTTON_RIGHT;
+  private static final int SHIFT = InputConstants.MOD_SHIFT;
   private static final String WAIT = "wait";
   // Clicks mode: container clicks sent by the client, state answers of a dedicated server.
   private static final List<String> SENT_INPUTS = Collections.synchronizedList(new ArrayList<>());
@@ -250,7 +250,7 @@ public class InGameTest implements ClientModInitializer {
           + mc.getWindow().getHeight());
 
       if (Boolean.getBoolean("curiostest.hidden")) {
-        GLFW.glfwHideWindow(mc.getWindow().handle());
+        SDLVideo.SDL_HideWindow(mc.getWindow().handle());
       }
       mc.options.pauseOnLostFocus = false;
       mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
@@ -306,7 +306,7 @@ public class InGameTest implements ClientModInitializer {
     });
 
     // Curios screen: key, GUI scales, inventory button
-    key(GLFW.GLFW_KEY_G);
+    key(InputConstants.KEY_G);
     waitUntil("Curios screen opened with the G key", 200,
               mc -> mc.gui.screen() instanceof CuriosScreen);
     screenshot("01_curios_screen_key");
@@ -326,7 +326,7 @@ public class InGameTest implements ClientModInitializer {
       mc.resizeGui();
     });
     closeScreen();
-    key(GLFW.GLFW_KEY_E);
+    key(InputConstants.KEY_E);
     waitUntil("inventory opened with the E key", 200,
               mc -> mc.gui.screen() instanceof InventoryScreen);
     waitTicks(5);
@@ -405,7 +405,7 @@ public class InGameTest implements ClientModInitializer {
     });
 
     // Unequip through the Curios menu (shift click)
-    key(GLFW.GLFW_KEY_G);
+    key(InputConstants.KEY_G);
     waitUntil("Curios screen opened again", 200, mc -> mc.gui.screen() instanceof CuriosScreen);
     command("curios replace head 0 @s with curiostest:crown");
     waitTicks(20);
@@ -558,7 +558,7 @@ public class InGameTest implements ClientModInitializer {
       return hasModifier(player, ARMOR_BONUS);
     });
     checkSlotCount("dedicated: ring slot modifier applied (2 ring slots)", "ring", 2);
-    key(GLFW.GLFW_KEY_G);
+    key(InputConstants.KEY_G);
     waitUntil("dedicated: Curios screen opened", 200,
               mc -> mc.gui.screen() instanceof CuriosScreen);
     waitTicks(10);
@@ -790,7 +790,7 @@ public class InGameTest implements ClientModInitializer {
     closeScreen();
 
     // Legendary Tabs 2.0.1: inventory, Curios screen without and with a data pack tab JSON
-    key(GLFW.GLFW_KEY_E);
+    key(InputConstants.KEY_E);
     waitUntil("inventory opened", 200, mc -> mc.gui.screen() instanceof InventoryScreen);
     waitTicks(10);
     check("Legendary Tabs: tabs on the inventory screen", () -> {
@@ -853,7 +853,7 @@ public class InGameTest implements ClientModInitializer {
           .toList() + ", test item " + item);
       // The test window is hidden, so it never gets the focus and MouseHandler ignores mouse
       // moves: report the focus a visible window gets.
-      ((WindowInvoker) (Object) mc.getWindow()).curiostest$onFocus(mc.getWindow().handle(), true);
+      ((WindowInvoker) (Object) mc.getWindow()).curiostest$onFocus(true);
     });
 
     if (!DEDICATED) {
@@ -1060,7 +1060,7 @@ public class InGameTest implements ClientModInitializer {
     // Closing the screen with a curio on the cursor
     prepare("Escape with a curio on the cursor", "curios replace ring 0 @s with " + item);
     mouseClick(ring + 0, curio("ring", 0, false), LEFT, 0);
-    key(GLFW.GLFW_KEY_ESCAPE);
+    key(InputConstants.KEY_ESCAPE);
     waitUntil("Escape closes the Curios screen", 100, mc -> mc.gui.screen() == null);
     waitTicks(10);
     expectState("the ring goes back to the inventory", "a.inventory=1", "a.cursor=0",
@@ -1203,14 +1203,14 @@ public class InGameTest implements ClientModInitializer {
       Window window = mc.getWindow();
       ((MouseHandlerInvoker) mc.mouseHandler).curiostest$onMove(window.handle(),
           point[0] * window.getScreenWidth() / window.getGuiScaledWidth(),
-          point[1] * window.getScreenHeight() / window.getGuiScaledHeight());
+          point[1] * window.getScreenHeight() / window.getGuiScaledHeight(), 0, 0);
     });
   }
 
   private void mouseButton(int button, int modifiers, boolean press) {
     run(mc -> ((MouseHandlerInvoker) mc.mouseHandler).curiostest$onButton(
         mc.getWindow().handle(), new MouseButtonInfo(button, modifiers),
-        press ? GLFW.GLFW_PRESS : GLFW.GLFW_RELEASE));
+        press ? InputConstants.PRESS : InputConstants.RELEASE));
   }
 
   /** One wheel notch over the curio slots (positive: up, previous page). */
@@ -1220,7 +1220,7 @@ public class InGameTest implements ClientModInitializer {
     double x = screen.leftPos - screen.panelWidth / 2.0;
     double y = screen.topPos + 20;
     mouse.curiostest$onMove(window.handle(), x * window.getScreenWidth() / window.getGuiScaledWidth(),
-                            y * window.getScreenHeight() / window.getGuiScaledHeight());
+                            y * window.getScreenHeight() / window.getGuiScaledHeight(), 0, 0);
     mouse.curiostest$onScroll(window.handle(), 0, notch);
   }
 
@@ -1543,7 +1543,7 @@ public class InGameTest implements ClientModInitializer {
   }
 
   private void openCuriosScreen() {
-    key(GLFW.GLFW_KEY_G);
+    key(InputConstants.KEY_G);
     waitUntil("Curios screen opened", 200, mc -> mc.gui.screen() instanceof CuriosScreen);
     waitTicks(10);
   }
@@ -1637,17 +1637,17 @@ public class InGameTest implements ClientModInitializer {
     }
   }
 
-  /** EnderMan#isBeingStaredBy for an Enderman 6 blocks in front of the player's eyes. */
+  /** Enderman#isBeingStaredBy for an Enderman 6 blocks in front of the player's eyes. */
   private static boolean staredBy(ServerPlayer sp) {
     sp.setXRot(0.0F);
     // Spawn checks ignored: the test world is peaceful.
-    EnderMan enderMan = EntityTypes.ENDERMAN.create(sp.level(),
+    Enderman enderMan = EntityTypes.ENDERMAN.create(sp.level(),
         new EntitySpawnRequest(EntitySpawnReason.COMMAND, true));
     Vec3 eyes = sp.getEyePosition().add(sp.getViewVector(1.0F).scale(6.0));
     enderMan.snapTo(eyes.x, eyes.y - enderMan.getEyeHeight(), eyes.z, 0, 0);
 
     try {
-      Method method = EnderMan.class.getDeclaredMethod("isBeingStaredBy", Player.class);
+      Method method = Enderman.class.getDeclaredMethod("isBeingStaredBy", Player.class);
       method.setAccessible(true);
       return (boolean) method.invoke(enderMan, sp);
     } catch (ReflectiveOperationException e) {
@@ -2151,13 +2151,14 @@ public class InGameTest implements ClientModInitializer {
     return true;
   }
 
-  private void key(int glfwKey) {
+  private void key(int key) {
     run(mc -> {
-      int scancode = GLFW.glfwGetKeyScancode(glfwKey);
-      KeyEvent event = new KeyEvent(glfwKey, scancode, 0);
+      // 26.3: SDL input. The key codes of InputConstants are SDL keycodes; scancode is not
+      // needed by the key mappings tested here.
+      KeyEvent event = new KeyEvent(key, 0, 0);
       KeyboardInvoker keyboard = (KeyboardInvoker) mc.keyboardHandler;
-      keyboard.curiostest$keyPress(mc.getWindow().handle(), GLFW.GLFW_PRESS, event);
-      keyboard.curiostest$keyPress(mc.getWindow().handle(), GLFW.GLFW_RELEASE, event);
+      keyboard.curiostest$keyPress(mc.getWindow().handle(), InputConstants.PRESS, event);
+      keyboard.curiostest$keyPress(mc.getWindow().handle(), InputConstants.RELEASE, event);
     });
     waitTicks(2);
   }

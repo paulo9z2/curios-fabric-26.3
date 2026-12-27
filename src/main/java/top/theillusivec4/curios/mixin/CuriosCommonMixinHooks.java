@@ -130,7 +130,7 @@ public class CuriosCommonMixinHooks {
   }
 
   public static int getFortuneLevel(LootContext lootContext) {
-    Entity entity = lootContext.getOptionalParameter(LootContextParams.THIS_ENTITY);
+    Entity entity = lootContext.getOptional(LootContextParams.THIS_ENTITY);
 
     if (entity instanceof LivingEntity livingEntity) {
       return CuriosApi.getCuriosInventory(livingEntity)
@@ -140,7 +140,7 @@ public class CuriosCommonMixinHooks {
   }
 
   public static int getLootingLevel(LootContext lootContext) {
-    Entity entity = lootContext.getOptionalParameter(LootContextParams.ATTACKING_ENTITY);
+    Entity entity = lootContext.getOptional(LootContextParams.ATTACKING_ENTITY);
 
     if (entity instanceof LivingEntity livingEntity) {
       return CuriosApi.getCuriosInventory(livingEntity)
