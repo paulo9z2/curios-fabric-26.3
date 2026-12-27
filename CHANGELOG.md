@@ -24,6 +24,8 @@ Unofficial Fabric port of Curios 17.0.2+26.3 (see PORTING.md).
 - Fabric game tests (`src/gametest`): slot data, entity slots from a data pack, slot modifier
   persistence after a reload, reload slot data, sync stack copy (`gradlew runGameTest`); client
   game test with mixin audit (`gradlew runClientGameTest`)
+- `eula = true` for the test run directories and `run/server/eula.txt` written before `runServer`
+  (EULA accepted for the test server only)
 
 ## [16.0.0+26.2-fabric.2] - 2026.12.14
 

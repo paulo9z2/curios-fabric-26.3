@@ -96,8 +96,10 @@ Tests:
   of `src/gametest` (slot data, entity slots from a data pack, slot modifier persistence after a
   reload, reload slot data, sync stack copy). It does not need the EULA.
 * `./gradlew runClientGameTest` runs the client game test (mixin audit, key mapping). It opens a
-  game window and needs `eula = true` in `fabricApi.configureTests`; it was not run in this
-  environment.
+  game window. `eula = true` is set in `fabricApi.configureTests`; the EULA is accepted for the
+  test run directories only.
+* `./gradlew runServer` starts a dedicated development server in `run/server`. The build writes
+  `run/server/eula.txt` with `eula=true` for that directory only.
 * `tools/ingame-test/run_ingame_test.py` is the older scripted in-game harness of the Fabric port.
   Its SDL input calls compile for 26.3 but it was not run on 26.3.
 

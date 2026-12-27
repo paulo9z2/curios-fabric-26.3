@@ -110,13 +110,37 @@ dependencies {
 }
 
 // Fabric API game tests (runGameTest = server, runClientGameTest = client with a display).
-// eula stays false until the EULA of the test server is accepted (set eula = true then).
+// eula = true: the Minecraft EULA was accepted by the project owner on 2026-12-27 for the
+// test run directories only.
 fabricApi {
     configureTests {
         createSourceSet = true
         modId = "curios-gametest"
         enableGameTests = true
         enableClientGameTests = true
+        eula = true
+    }
+}
+
+// The game test server (GameTestServer) writes eula=false when the file is missing and Loom's
+// acceptGameTestEula task only covers the client run, so write the accepted EULA right before
+// the server run. The EULA was accepted by the project owner on 2026-12-27 for the test run
+// directory only.
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+    doFirst {
+        def eulaFile = file('build/run/gameTest/eula.txt')
+        eulaFile.parentFile.mkdirs()
+        eulaFile.text = 'eula=true\n'
+    }
+}
+
+// Same for the development dedicated server (runServer): the owner accepted the EULA on
+// 2026-12-27 for the test server directory only.
+tasks.matching { it.name == 'runServer' }.configureEach {
+    doFirst {
+        def eulaFile = file('run/server/eula.txt')
+        eulaFile.parentFile.mkdirs()
+        eulaFile.text = 'eula=true\n'
     }
 }
 

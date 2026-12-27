@@ -171,6 +171,20 @@ Behavior fixes of 17.0.0 to 17.0.2 already in the base and kept: sync stack copy
 modifiers surviving a reload, `/reload` slot data (#659), drop crashes (#663), crafting grid
 items on menu close (#665), `pt_br` update and `ca_es` localization.
 
+## Tests in this port
+
+* JUnit (`gradlew test`): `SlotFilterTest`, the pure slot filter logic.
+* Server game tests (`gradlew runGameTest`, Fabric API game test server): slot data, entity slots
+  from a data pack, persistent slot modifier after a reload, reload slot data, sync stack copy.
+* Client game test (`gradlew runClientGameTest`): `MixinEnvironment.audit()` and the Curios key
+  mapping. It ran on 2026-12-27 with a display and with the EULA accepted.
+* Dedicated server (`gradlew runServer`): started with Minecraft 26.3 and loaded the slots.
+* The old scripted in-game harness (`tools/ingame-test/run_ingame_test.py`) compiles for 26.3
+  (SDL input) but was not run on 26.3.
+
+The EULA was accepted by the project owner on 2026-12-27 for the test run directories only
+(`eula = true` in `fabricApi.configureTests`, and `run/server/eula.txt` written before `runServer`).
+
 ## Known issues
 
 Two problems of the `/curios` commands, seen in singleplayer while testing 16.0.0+26.2-fabric.2.
