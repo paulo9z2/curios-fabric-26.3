@@ -176,8 +176,14 @@ items on menu close (#665), `pt_br` update and `ca_es` localization.
 * JUnit (`gradlew test`): `SlotFilterTest`, the pure slot filter logic.
 * Server game tests (`gradlew runGameTest`, Fabric API game test server): slot data, entity slots
   from a data pack, persistent slot modifier after a reload, reload slot data, sync stack copy.
-* Client game test (`gradlew runClientGameTest`): `MixinEnvironment.audit()` and the Curios key
-  mapping. It ran on 2026-12-27 with a display and with the EULA accepted.
+* Client game tests (`gradlew runClientGameTest`): `MixinEnvironment.audit()`, the Curios key
+  mapping, and a real click on the Curios button of the inventory screen that must open the
+  Curios screen (`CuriosScreenClientGameTest`). They ran on 2026-12-27 with a display and with the
+  EULA accepted. Note: 26.3 uses SDL mouse codes (`InputConstants.MOUSE_BUTTON_LEFT = 1`), so the
+  test presses mouse button 1; button 0 is not a valid click for `AbstractWidget`.
+* In-game check by the project owner (2026-12-27): the Curios button opens the Curios screen
+  with 10 slots from `slots` in `config/curios-common.toml`. Earlier the screen looked unchanged
+  because the player had no slots (Curios creates none by default).
 * Dedicated server (`gradlew runServer`): started with Minecraft 26.3 and loaded the slots.
 * The old scripted in-game harness (`tools/ingame-test/run_ingame_test.py`) compiles for 26.3
   (SDL input) but was not run on 26.3.

@@ -10,7 +10,8 @@
       "top.theillusivec4.curios.gametest.CuriosGameTests"
     ],
     "fabric-client-gametest": [
-      "top.theillusivec4.curios.gametest.CuriosClientGameTest"
+      "top.theillusivec4.curios.gametest.CuriosClientGameTest",
+      "top.theillusivec4.curios.gametest.CuriosScreenClientGameTest"
     ]
   },
   "depends": {

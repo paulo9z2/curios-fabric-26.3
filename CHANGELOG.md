@@ -23,7 +23,8 @@ Unofficial Fabric port of Curios 17.0.2+26.3 (see PORTING.md).
 - JUnit tests of the slot filter logic (`gradlew test`)
 - Fabric game tests (`src/gametest`): slot data, entity slots from a data pack, slot modifier
   persistence after a reload, reload slot data, sync stack copy (`gradlew runGameTest`); client
-  game test with mixin audit (`gradlew runClientGameTest`)
+  game tests with mixin audit, key mapping and a click on the Curios button that opens the Curios
+  screen (`gradlew runClientGameTest`)
 - `eula = true` for the test run directories and `run/server/eula.txt` written before `runServer`
   (EULA accepted for the test server only)
 

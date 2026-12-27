@@ -54,6 +54,10 @@ Put `curios-<version>.jar` and Fabric API in the `mods` folder of the client and
 Curios is required on both sides. Night Config, used for the configuration files, is bundled in
 the jar.
 
+Curios creates no slots by itself. Give slots to players with a data pack
+(`data/curios/curios/entities/<name>.json`) or with the `slots` list of `config/curios-common.toml`,
+for example `slots = ["id=ring", "id=necklace"]`. Without slots the Curios screen is empty.
+
 Configuration files:
 
 * `config/curios-common.toml` and `config/curios-client.toml`
@@ -96,9 +100,10 @@ Tests:
   of `src/gametest` (slot data, entity slots from a data pack, slot modifier persistence after a
   reload, reload slot data, sync stack copy). The build writes `build/run/gameTest/eula.txt` with
   `eula=true` for that directory only.
-* `./gradlew runClientGameTest` runs the client game test (mixin audit, key mapping). It opens a
-  game window. `eula = true` is set in `fabricApi.configureTests`; the EULA is accepted for the
-  test run directories only.
+* `./gradlew runClientGameTest` runs the client game tests (mixin audit, key mapping, and a click
+  on the Curios button of the inventory screen that opens the Curios screen). It opens a game
+  window. `eula = true` is set in `fabricApi.configureTests`; the EULA is accepted for the test
+  run directories only.
 * `./gradlew runServer` starts a dedicated development server in `run/server`. The build writes
   `run/server/eula.txt` with `eula=true` for that directory only.
 * `tools/ingame-test/run_ingame_test.py` is the older scripted in-game harness of the Fabric port.
