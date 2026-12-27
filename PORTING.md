@@ -27,12 +27,12 @@ later).
   exist and is not a GUI sprite, so their empty slot showed the missing texture in the original
   26.2. It is now the existing sprite `curios:slot/empty_curio_slot`, as in the original 26.4. Only
   that line is taken; no texture is added or changed.
-* Not taken: `cee551ce` (Minecraft 26.3 only) and the rest of the Minecraft 26.3 and 26.4 updates.
+* Not taken: `cee551ce` (it only changes the NeoForge `CuriosStacksResourceHandler`, which does not exist in the Fabric port) and the 26.4 update other than the slot icon above. The 26.3 update is described below.
 
 ## Toolchain
 
-Fabric Loom 1.20, Fabric Loader 0.20.1, Fabric API 0.161.1+26.2, Java 25, Gradle 9.
-Minecraft 26.2 is not obfuscated: no mappings, the code uses Mojang names like the original.
+Fabric Loom 1.20.2, Fabric Loader 0.20.1, Fabric API 0.170.0+26.3, Java 25, Gradle 9.9.3.
+Minecraft 26.3 is not obfuscated: no mappings, the code uses Mojang names like the original.
 NeoForge access transformers are replaced by a class tweaker (`curios.classtweaker`).
 Night Config (TOML) is bundled in the jar (jar-in-jar).
 
@@ -181,6 +181,10 @@ items on menu close (#665), `pt_br` update and `ca_es` localization.
 * Dedicated server (`gradlew runServer`): started with Minecraft 26.3 and loaded the slots.
 * The old scripted in-game harness (`tools/ingame-test/run_ingame_test.py`) compiles for 26.3
   (SDL input) but was not run on 26.3.
+* Known gap: the GameTestServer reloads resources with no data packs (it logs "Loaded 0
+  advancements" and "Loaded 0 curio slots"), so the server game tests cannot exercise a real
+  `/reload` (#659). The mixin `MixinPlayerList` calls `onDatapackSync(null)`, which is the same
+  call the original makes from `OnDatapackSyncEvent`; check `/reload` in a real server.
 
 The EULA was accepted by the project owner on 2026-12-27 for the test run directories only
 (`eula = true` in `fabricApi.configureTests`, and `run/server/eula.txt` written before `runServer`).

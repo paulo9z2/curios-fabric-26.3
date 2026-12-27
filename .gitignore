@@ -28,3 +28,6 @@ src/generated/test/
 
 # local distribution folder (jars are not committed)
 dist
+
+# logs of dev runs
+logs

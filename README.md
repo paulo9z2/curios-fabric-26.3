@@ -94,7 +94,8 @@ Tests:
   rules).
 * `./gradlew runGameTest` boots a real dedicated game test server and runs the server game tests
   of `src/gametest` (slot data, entity slots from a data pack, slot modifier persistence after a
-  reload, reload slot data, sync stack copy). It does not need the EULA.
+  reload, reload slot data, sync stack copy). The build writes `build/run/gameTest/eula.txt` with
+  `eula=true` for that directory only.
 * `./gradlew runClientGameTest` runs the client game test (mixin audit, key mapping). It opens a
   game window. `eula = true` is set in `fabricApi.configureTests`; the EULA is accepted for the
   test run directories only.

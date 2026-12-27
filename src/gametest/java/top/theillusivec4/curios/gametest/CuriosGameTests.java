@@ -95,6 +95,13 @@ public class CuriosGameTests {
   /**
    * Regression test of issue #659 ("/reload fails to populate slot data").
    */
+  /**
+   * Regression test of issue #659 ("/reload fails to populate slot data").
+   *
+   * <p>shortcut: the GameTestServer reloads resources with no data packs (0 advancements too),
+   * so the real /reload path is not covered here; this checks that the inventory survives a data
+   * pack load. Confirm /reload in a real server (see PORTING.md).
+   */
   @GameTest
   public void reloadPopulatesSlotData(GameTestHelper helper) {
     Zombie zombie = spawnZombie(helper);
